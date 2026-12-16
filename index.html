@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hello Kitty Phlebotomy Order of Draw Quiz 🎀</title>
+    <title>Hello Kitty Special Senses Study Game 🎀</title>
     <style>
         :root {
             --bg-color: #ffb6c1;
@@ -221,10 +221,12 @@
         }
 
         .celebration-img {
-            max-width: 180px;
+            max-width: 240px;
             width: 100%;
             height: auto;
-            border-radius: 16px;
+            border-radius: 20px;
+            border: 4px solid #ff69b4;
+            box-shadow: 0 8px 20px rgba(147, 112, 219, 0.35);
             margin-bottom: 15px;
         }
 
@@ -261,9 +263,9 @@
 
     <!-- Main Game Section -->
     <div class="game-container" id="start-screen">
-        <div style="font-size: 2.5rem; margin-bottom: 10px;">🎀🩸</div>
-        <h1 style="color: var(--primary); margin-bottom: 10px;">Order of Draw Study Game!</h1>
-        <p style="font-size: 1rem; color: #666; margin-bottom: 20px;">Master tube colors, additives, departments, and tests based on your exact class notes!</p>
+        <div style="font-size: 2.5rem; margin-bottom: 10px;">🎀👁️👂</div>
+        <h1 style="color: var(--primary); margin-bottom: 10px;">Special Senses Study Game!</h1>
+        <p style="font-size: 1rem; color: #666; margin-bottom: 20px;">Practice all 50 Special Senses study guide items and compete on the leaderboard!</p>
         
         <input type="text" id="player-name" class="name-input" placeholder="Enter your name (e.g. Yeya)" value="Yeya">
         <br>
@@ -272,7 +274,7 @@
 
     <div class="game-container hidden" id="game-screen">
         <div class="header">
-            <div class="stat-box" id="question-count">Question 1/30</div>
+            <div class="stat-box" id="question-count">Question 1/50</div>
             <div class="stat-box" id="score-display">Score: 0</div>
         </div>
         
@@ -296,9 +298,9 @@
     </div>
 
     <div class="game-container hidden" id="end-screen">
-        <img src="https://upload.wikimedia.org/wikipedia/en/a/a6/Hello_Kitty_logo.svg" alt="Celebration" class="celebration-img">
-        <h1 style="color: var(--primary); margin-bottom: 15px;">Study Complete! 🎉</h1>
-        <p style="font-size: 1.3rem; font-weight: bold; margin-bottom: 10px;" id="final-score">Your Score: 0 / 3000</p>
+        <img src="us.jpg" alt="Celebration photo" class="celebration-img">
+        <h1 style="color: var(--primary); margin-bottom: 15px;">You Did It! 🎉💖</h1>
+        <p style="font-size: 1.3rem; font-weight: bold; margin-bottom: 10px;" id="final-score">Your Score: 0 / 5000</p>
         <p style="font-size: 1.1rem; color: #666; margin-bottom: 20px;" id="final-percent">Accuracy: 0%</p>
         <p style="font-size: 1rem; color: var(--primary); font-weight: bold; margin-bottom: 15px;" id="saving-status"></p>
         <button class="start-btn" onclick="startGame()">Play Again (Shuffled) 🔄</button>
@@ -311,36 +313,56 @@ const BIN_ID = "6ad7d65effd5d160537d4ace";
 const MASTER_KEY = "$2a$10$bW9hX2WRYBaHj/SXAVNxHuamBD8LpfvWCDo6aCKQJoBy7IG8d/LqW";
 
 const baseQuestions = [
-    { q: "Which mnemonic phrase is used to remember the Order of Draw in your notes?", choices: ["Silly / Young Little Boys Rarely Get Lovely Girls", "Some Young Ladies Read Good Books Daily", "Save Yellow Light Blue Reds Green Lavender Gray", "Send Your Lab Blood Right Guarded Always"], correct: 0 },
-    { q: "What is drawn FIRST in the Order of Draw?", choices: ["Sterile / Yellow (Aerobic, then Anaerobic)", "Light Blue", "Red Glass", "Lavender"], correct: 0 },
-    { q: "When drawing Sterile blood cultures, which bottle must be drawn FIRST?", choices: ["Aerobic first, then Anaerobic", "Anaerobic first, then Aerobic", "It does not matter", "Both drawn simultaneously"], correct: 0 },
-    { q: "What additives are inside the Sterile / Yellow blood culture tubes?", choices: ["SPS + Agar (or SPS)", "Sodium Citrate", "Lithium Heparin", "EDTA"], correct: 0 },
-    { q: "Which department receives Sterile / Yellow tubes for Blood Culture & Sensitivity (C+S) tests?", choices: ["Microbiology / Pathology", "Coagulation", "Chemistry", "Hematology"], correct: 0 },
-    { q: "What additive is in the Light Blue tube?", choices: ["Sodium Citrate", "EDTA", "Sodium Heparin", "SPS + Agar"], correct: 0 },
-    { q: "How many times should a Light Blue tube be inverted?", choices: ["3–4 times", "8–10 times", "15 times", "Do not invert"], correct: 0 },
-    { q: "Which department receives Light Blue tubes for tests like PT, PTT, INR, and D-dimer?", choices: ["Coagulation and Hematology", "Microbiology", "Chemistry", "Blood Bank"], correct: 0 },
-    { q: "What type of specimen is tested from a Light Blue tube?", choices: ["Plasma", "Serum", "Whole Blood", "Sputum"], correct: 0 },
-    { q: "In the Order of Draw, which tubes come directly after Light Blue?", choices: ["Reds (Red glass, Red plastic, SST / Gold / Marble)", "Light Green", "Lavender", "Gray"], correct: 0 },
-    { q: "What additive is inside a Red Glass tube?", choices: ["None", "Clot Activator", "Sodium Citrate", "EDTA"], correct: 0 },
-    { q: "What additives/separators are inside Red Plastic and SST (Marble/Gold) tubes?", choices: ["Clot Activator & Sep Gel", "Heparin & EDTA", "Sodium Citrate & Agar", "Potassium Oxalate"], correct: 0 },
-    { q: "Which department processes Red Glass, Red Plastic, and SST tubes?", choices: ["Chemistry", "Microbiology", "Coagulation", "Hematology"], correct: 0 },
-    { q: "What specimen type is tested from Red tubes (Red Glass, Red Plastic, SST)?", choices: ["Serum", "Plasma", "Whole Blood", "Platelet-rich Plasma"], correct: 0 },
-    { q: "Which tests are performed using Red tubes?", choices: ["Therapeutic Drug Monitoring, Cholesterol, Electrolytes, Blood Glucose", "CBC, H+H, RBC, WBC", "PT, PTT, INR, FDP", "Blood Culture & Sensitivity"], correct: 0 },
-    { q: "According to your notes, what rule applies to testing in Green tubes versus Red tubes?", choices: ["Anything that can be tested in REDS can be tested in GREENS", "REDS testing can never be done in GREENS", "GREENS can only test Whole Blood", "REDS and GREENS have identical additives"], correct: 0 },
-    { q: "What additive is in a Light Green tube?", choices: ["Lithium Heparin + Sep Gel (PST)", "Sodium Heparin", "EDTA", "Sodium Citrate"], correct: 0 },
-    { q: "How many inversions are required for Light Green tubes?", choices: ["8–10 times", "1–2 times", "3–4 times", "No inversions"], correct: 0 },
-    { q: "Which department processes Light Green and Dark Green tubes?", choices: ["Chemistry", "Hematology", "Microbiology", "Coagulation"], correct: 0 },
-    { q: "What specimen type is tested from Light Green tubes?", choices: ["Plasma (PST)", "Serum", "Whole Blood", "Buffy Coat"], correct: 0 },
-    { q: "What additive is in a Dark Green tube?", choices: ["Sodium Heparin (or Lithium Heparin)", "EDTA", "Sodium Citrate", "Sodium Fluoride"], correct: 0 },
-    { q: "Dark Green tubes with Sodium Heparin are used for sodium testing, while Lithium Heparin is used for:", choices: ["Lithium testing", "Glucose testing", "Coagulation testing", "DNA testing"], correct: 0 },
-    { q: "What additive is inside the Lavender tube?", choices: ["EDTA (or K2 EDTA)", "Sodium Citrate", "Heparin", "Sodium Fluoride"], correct: 0 },
-    { q: "How many inversions are required for a Lavender tube?", choices: ["8–10 times", "3–4 times", "1–2 times", "12–15 times"], correct: 0 },
-    { q: "Which department receives Lavender tubes?", choices: ["Hematology", "Chemistry", "Microbiology", "Coagulation"], correct: 0 },
-    { q: "What specimen type is tested from a Lavender tube?", choices: ["Whole Blood", "Serum", "Plasma", "Clotted Blood"], correct: 0 },
-    { q: "Which common tests are drawn in a Lavender tube?", choices: ["CBC, H+H (Hemoglobin + Hematocrit), RBC, WBC", "PT, PTT, INR, D-dimer", "Cholesterol, Electrolytes, Therapeutic Drug Monitoring", "BAC, GTT"], correct: 0 },
-    { q: "What additives are in the Gray tube?", choices: ["(Na) Sodium Fluoride + (K) Potassium Oxalate", "Lithium Heparin + Sep Gel", "SPS + Agar", "EDTA + Silica"], correct: 0 },
-    { q: "What function does Sodium Fluoride serve in a Gray tube according to your notes?", choices: ["Stops glycolysis -> Prevents bacterial growth", "Prevents blood clotting", "Separates serum from cells", "Activates rapid clotting"], correct: 0 },
-    { q: "Which department receives Gray tubes for GTT (Glucose Tolerance Test) and BAC (Blood Alcohol Concentration)?", choices: ["Chemistry", "Hematology", "Coagulation", "Microbiology"], correct: 0 }
+    { q: "If light rays are not refracted correctly, vision is:", choices: ["Blurred or distorted", "Completely absent in one eye", "Always tinted yellow", "Double only at night"], correct: 0 },
+    { q: "The mucous membrane that lines the eyelids and covers the front of the eye is the:", choices: ["Conjunctiva", "Sclera", "Choroid", "Cornea"], correct: 0 },
+    { q: "The receptor for sound waves in the inner ear is the:", choices: ["Organ of Corti", "Eardrum", "Pinna", "Eustachian tube"], correct: 0 },
+    { q: "The colored portion of the eye with an opening in the center called a pupil is the:", choices: ["Iris", "Cornea", "Lens", "Sclera"], correct: 0 },
+    { q: "The circular, transparent part on the front of the sclera that allows light rays to enter the eye is the:", choices: ["Cornea", "Conjunctiva", "Iris", "Choroid"], correct: 0 },
+    { q: "The layer of the eye that is interlaced with blood vessels to nourish the eye is the:", choices: ["Choroid", "Sclera", "Cornea", "Pupil"], correct: 0 },
+    { q: "The sense of smell is made possible by:", choices: ["Olfactory receptors", "Papillae", "Cones", "Rods"], correct: 0 },
+    { q: "The _____ is a mass of muscle tissue.", choices: ["Tongue", "Cochlea", "Sclera", "Iris"], correct: 0 },
+    { q: "The lacrimal glands are responsible for:", choices: ["Producing tears", "Producing melanin", "Equalizing ear pressure", "Focusing sound waves"], correct: 0 },
+    { q: "Aqueous humor is:", choices: ["The clear, watery fluid that fills the front part of the eye between the cornea and lens", "The clear, jelly-like substance that fills the large back cavity of the eye", "The pigment that gives eye color", "The outer white layer of the eyeball"], correct: 0 },
+    { q: "Vitreous humor is:", choices: ["The clear, jelly-like substance that fills the large back cavity of the eye", "The clear, watery fluid between the cornea and lens", "The fluid inside the middle ear", "The mucous membrane covering the eyelids"], correct: 0 },
+    { q: "Cones are sensitive and responsible for _____ vision.", choices: ["Color", "Night", "Peripheral only", "Hearing"], correct: 0 },
+    { q: "Rods are responsible for _____ vision.", choices: ["Night", "Color", "Colorblindness", "Balance"], correct: 0 },
+    { q: "What connects the middle ear to the pharynx (throat) and helps equalize air pressure?", choices: ["Eustachian tube", "Cochlea", "Pinna", "Organ of Corti"], correct: 0 },
+    { q: "The white of the eye that maintains the shape of the eyeball is the:", choices: ["Sclera", "Choroid", "Conjunctiva", "Iris"], correct: 0 },
+    { q: "The sharpness and clarity of vision is known as:", choices: ["Visual acuity", "Astigmatism", "Myopia", "Strabismus"], correct: 0 },
+    { q: "The eye chart used to check for vision issues is called a:", choices: ["Snellen chart", "Ishihara chart", "Audiometer", "Otoscope"], correct: 0 },
+    { q: "The test used to verify color blindness is the:", choices: ["Ishihara test", "Snellen test", "Tympanometry", "Caloric test"], correct: 0 },
+    { q: "The red and green lines on the Snellen chart are used to determine:", choices: ["Color blindness", "Ear infection", "Eye pressure", "Tear production"], correct: 0 },
+    { q: "The Ossicles (Malleus, Incus, Stapes) make up the _____ ear.", choices: ["Middle", "Outer", "Inner", "Anterior"], correct: 0 },
+    { q: "The snail-shaped part of the ear responsible for sound is the:", choices: ["Cochlea", "Eustachian tube", "Pinna", "Tympanic membrane"], correct: 0 },
+    { q: "The tympanic membrane is also known as the:", choices: ["Eardrum", "Cochlea", "Stapes", "Iris"], correct: 0 },
+    { q: "Taste buds are located on your tongue inside tiny bumps called:", choices: ["Papillae", "Melanin", "Ossicles", "Cones"], correct: 0 },
+    { q: "20/20 vision is considered:", choices: ["Normal visual acuity", "Color blindness", "Farsightedness", "Clouded lens"], correct: 0 },
+    { q: "On the Snellen chart, 20/20 vision is found on:", choices: ["Line 8", "Line 1", "Line 4", "Line 12"], correct: 0 },
+    { q: "When conducting visual acuity, the patient stands _____ feet away from the Snellen chart.", choices: ["20", "10", "15", "25"], correct: 0 },
+    { q: "Patients _____ wear their glasses/contact lenses during visual acuity testing.", choices: ["Should", "Must never", "Are forbidden to", "Only wear sunglasses and"], correct: 0 },
+    { q: "The elastic cartilage that is covered with skin of the outer ear is the:", choices: ["Pinna", "Cochlea", "Eustachian tube", "Malleus"], correct: 0 },
+    { q: "The _____ refracts light to the optic nerve.", choices: ["Lens", "Pupil", "Pinna", "Sclera"], correct: 0 },
+    { q: "Pupils will _____ when light is removed or the room is dim, and _____ when light is directly applied.", choices: ["Dilate / Constrict", "Constrict / Dilate", "Close / Open", "Shrink / Enlarge"], correct: 0 },
+    { q: "Eye color is caused by a product called:", choices: ["Melanin", "Aqueous humor", "Papillae", "Malleus"], correct: 0 },
+    { q: "Vertigo caused by a collection of fluid in the inner ear is:", choices: ["Meniere's disease", "Cataract", "Glaucoma", "Conjunctivitis"], correct: 0 },
+    { q: "Clouding of the lens is a:", choices: ["Cataract", "Myopia", "Hyperopia", "Amblyopia"], correct: 0 },
+    { q: "The removal of the eyeball from its orbit (typically if injured or cancerous) is:", choices: ["Enucleation", "Retinoblastoma", "Presbycusis", "Strabismus"], correct: 0 },
+    { q: "A malignant tumor in the retina is called:", choices: ["Retinoblastoma", "Cataract", "Glaucoma", "Otitis media"], correct: 0 },
+    { q: "Farsightedness is also known as:", choices: ["Hyperopia", "Myopia", "Presbycusis", "Astigmatism"], correct: 0 },
+    { q: "Nearsightedness is also known as:", choices: ["Myopia", "Hyperopia", "Strabismus", "Amblyopia"], correct: 0 },
+    { q: "An abnormal shape or curvature of the cornea that causes blurred vision is:", choices: ["Astigmatism", "Tinnitus", "Vertigo", "Cataract"], correct: 0 },
+    { q: "Eyes that do not focus or move together (cross-eyed) describe:", choices: ["Strabismus", "Myopia", "Hyperopia", "Presbycusis"], correct: 0 },
+    { q: "\"Old age\" (around 40 yrs old) vision loss is called:", choices: ["Presbyopia", "Presbycusis", "Retinoblastoma", "Enucleation"], correct: 0 },
+    { q: "Increased intraocular pressure caused by an excess amount of aqueous humor is:", choices: ["Glaucoma", "Cataract", "Meniere's disease", "Conjunctivitis"], correct: 0 },
+    { q: "Commonly called \"lazy eye\":", choices: ["Amblyopia", "Strabismus", "Astigmatism", "Tinnitus"], correct: 0 },
+    { q: "Inflammation or infection of the middle ear is:", choices: ["Otitis media", "Conjunctivitis", "Glaucoma", "Presbyopia"], correct: 0 },
+    { q: "What does the abbreviation OU stand for?", choices: ["Both eye", "Left eye", "Right eye", "Outer unit"], correct: 0 },
+    { q: "What does the abbreviation OS stand for?", choices: ["Left eye", "Both eye", "Right eye", "Optic sensation"], correct: 0 },
+    { q: "What does the abbreviation OD stand for?", choices: ["Right eye", "Left eye", "Both eye", "Ocular disorder"], correct: 0 },
+    { q: "Vertigo means:", choices: ["Dizziness", "Ring in the ear only", "Pink eye", "Farsightedness"], correct: 0 },
+    { q: "\"Pink eye\" is also known as:", choices: ["Conjunctivitis", "Otitis media", "Amblyopia", "Glaucoma"], correct: 0 },
+    { q: "The gradual loss of hearing is called:", choices: ["Presbycusis", "Presbyopia", "Tinnitus", "Myopia"], correct: 0 },
+    { q: "The sense of hearing noises and frequencies when NO OTHER sounds are present is:", choices: ["Tinnitus", "Vertigo", "Astigmatism", "Cataract"], correct: 0 }
 ];
 
 let questions = [];
@@ -495,3 +517,5 @@ fetchLeaderboard();
 
 </body>
 </html>
+<img src="us.jpg" alt="Celebration photo" class="celebration-img">
+
