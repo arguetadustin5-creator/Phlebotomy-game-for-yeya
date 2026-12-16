@@ -11,9 +11,8 @@
             --primary: #9370db;
             --primary-hover: #8a2be2;
             --red: #ff69b4;
-            --blue: #ba55d3;
-            --yellow: #dda0dd;
-            --green: #da70d6;
+            --option-color: #b565d8;
+            --option-hover: #9b4dca;
             --text-color: #4a2e35;
         }
 
@@ -160,30 +159,26 @@
         }
 
         .option-btn {
-            border: none;
+            background-color: var(--option-color);
+            border: 2px solid #9370db;
             border-radius: 14px;
             padding: 18px 15px;
             font-size: 1.05rem;
             font-weight: 600;
             color: white;
             cursor: pointer;
-            transition: transform 0.1s, opacity 0.2s;
+            transition: transform 0.1s, background-color 0.2s, opacity 0.2s;
             display: flex;
             align-items: center;
             justify-content: flex-start;
             text-align: left;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 10px rgba(147, 112, 219, 0.22);
         }
 
-        .option-btn:hover {
+        .option-btn:hover:not(:disabled) {
             transform: translateY(-2px);
-            opacity: 0.95;
+            background-color: var(--option-hover);
         }
-
-        .btn-0 { background-color: #ff69b4; }
-        .btn-1 { background-color: #9370db; }
-        .btn-2 { background-color: #ba55d3; }
-        .btn-3 { background-color: #da70d6; }
 
         .btn-icon { margin-right: 12px; font-size: 1.2rem; }
 
@@ -287,10 +282,10 @@
         </div>
 
         <div class="options-grid" id="options-grid">
-            <button class="option-btn btn-0" onclick="checkAnswer(0)"><span class="btn-icon">🎀</span> <span id="opt-0"></span></button>
-            <button class="option-btn btn-1" onclick="checkAnswer(1)"><span class="btn-icon">⭐</span> <span id="opt-1"></span></button>
-            <button class="option-btn btn-2" onclick="checkAnswer(2)"><span class="btn-icon">💖</span> <span id="opt-2"></span></button>
-            <button class="option-btn btn-3" onclick="checkAnswer(3)"><span class="btn-icon">🌸</span> <span id="opt-3"></span></button>
+            <button class="option-btn" onclick="checkAnswer(0)"><span class="btn-icon">🎀</span> <span id="opt-0"></span></button>
+            <button class="option-btn" onclick="checkAnswer(1)"><span class="btn-icon">🎀</span> <span id="opt-1"></span></button>
+            <button class="option-btn" onclick="checkAnswer(2)"><span class="btn-icon">🎀</span> <span id="opt-2"></span></button>
+            <button class="option-btn" onclick="checkAnswer(3)"><span class="btn-icon">🎀</span> <span id="opt-3"></span></button>
         </div>
 
         <div class="feedback" id="feedback"></div>
