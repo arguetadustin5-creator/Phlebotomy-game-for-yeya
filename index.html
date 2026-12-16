@@ -380,6 +380,17 @@ function shuffleArray(array) {
     return shuffled;
 }
 
+function prepareQuestionChoices(question) {
+    const rightAnswerText = question.choices[question.correct];
+    const shuffledChoices = shuffleArray(question.choices);
+    const newCorrectIndex = shuffledChoices.indexOf(rightAnswerText);
+    return {
+        ...question,
+        choices: shuffledChoices,
+        correct: newCorrectIndex
+    };
+}
+
 async function fetchLeaderboard() {
     try {
         const res = await fetch(`https://api.jsonbin.io/v3/b/${BIN_ID}/latest`, {
@@ -436,7 +447,7 @@ async function saveScoreToLeaderboard(name, newScore) {
 
 function startGame() {
     playerName = document.getElementById('player-name').value.trim() || "Anonymous";
-    questions = shuffleArray(baseQuestions);
+    questions = shuffleArray(baseQuestions).map(prepareQuestionChoices);
     currentIndex = 0;
     score = 0;
     
@@ -517,5 +528,3 @@ fetchLeaderboard();
 
 </body>
 </html>
-<img src="us.jpg" alt="Celebration photo" class="celebration-img">
-
